@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DGIST Interactive Robot Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --color-bg: #fafaf8;
+      --color-text: #1a1a1a;
+      --color-text-secondary: #555;
+      --color-accent: #0057b8;
+      --color-accent-light: #e8f0fa;
+      --color-border: #e0e0dc;
+      --color-card-bg: #ffffff;
+      --color-hero-bg: #0a1628;
+      --color-hero-text: #f0f0ee;
+      --font-display: 'Instrument Serif', Georgia, serif;
+      --font-body: 'DM Sans', -apple-system, sans-serif;
+      --max-width: 1100px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--color-text);
+      background: var(--color-bg);
+      line-height: 1.7;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ---- NAV ---- */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 100;
+      background: rgba(10, 22, 40, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    nav .nav-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+    }
+    nav .logo {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 1rem;
+      color: #fff;
+      letter-spacing: 0.02em;
+      text-decoration: none;
+    }
+    nav .logo span { color: #6ea8fe; }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+    }
+    nav ul a {
+      color: rgba(255,255,255,0.7);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 400;
+      transition: color 0.2s;
+    }
+    nav ul a:hover { color: #fff; }
+
+    /* ---- HERO ---- */
+    .hero {
+      background: var(--color-hero-bg);
+      color: var(--color-hero-text);
+      padding: 10rem 2rem 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -40%; right: -20%;
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(0,87,184,0.15) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .hero-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      position: relative;
+    }
+    .hero-label {
+      font-size: 0.8rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: #6ea8fe;
+      margin-bottom: 1.2rem;
+    }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      line-height: 1.2;
+      max-width: 700px;
+      margin-bottom: 1.5rem;
+    }
+    .hero p {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      max-width: 600px;
+      color: rgba(240,240,238,0.7);
+    }
+
+    /* ---- SECTION ---- */
+    section {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 5rem 2rem;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 400;
+      margin-bottom: 0.6rem;
+    }
+    .section-subtitle {
+      color: var(--color-text-secondary);
+      font-size: 0.95rem;
+      margin-bottom: 3rem;
+    }
+    .divider {
+      width: 40px;
+      height: 3px;
+      background: var(--color-accent);
+      margin-bottom: 3rem;
+      border-radius: 2px;
+    }
+
+    /* ---- RESEARCH AREAS ---- */
+    .research-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+    .research-card {
+      background: var(--color-card-bg);
+      border: 1px solid var(--color-border);
+      border-radius: 10px;
+      padding: 2rem;
+      transition: box-shadow 0.25s, transform 0.25s;
+    }
+    .research-card:hover {
+      box-shadow: 0 8px 30px rgba(0,0,0,0.06);
+      transform: translateY(-2px);
+    }
+    .research-card .icon {
+      width: 44px; height: 44px;
+      background: var(--color-accent-light);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      margin-bottom: 1.2rem;
+    }
+    .research-card h3 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+    .research-card p {
+      font-size: 0.9rem;
+      color: var(--color-text-secondary);
+      line-height: 1.65;
+    }
+
+    /* ---- PUBLICATIONS ---- */
+    .pub-list { list-style: none; }
+    .pub-item {
+      padding: 1.5rem 0;
+      border-bottom: 1px solid var(--color-border);
+    }
+    .pub-item:first-child { border-top: 1px solid var(--color-border); }
+    .pub-venue {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--color-accent);
+      background: var(--color-accent-light);
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      margin-bottom: 0.5rem;
+    }
+    .pub-title {
+      font-size: 1rem;
+      font-weight: 500;
+      margin-bottom: 0.3rem;
+      line-height: 1.5;
+    }
+    .pub-authors {
+      font-size: 0.85rem;
+      color: var(--color-text-secondary);
+    }
+
+    /* ---- MEMBERS ---- */
+    .members-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+    }
+    .member-card {
+      text-align: center;
+      padding: 2rem 1.5rem;
+      background: var(--color-card-bg);
+      border: 1px solid var(--color-border);
+      border-radius: 10px;
+    }
+    .member-avatar {
+      width: 80px; height: 80px;
+      border-radius: 50%;
+      background: var(--color-accent-light);
+      margin: 0 auto 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      color: var(--color-accent);
+      font-weight: 600;
+    }
+    .member-card h4 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 0.2rem;
+    }
+    .member-card .role {
+      font-size: 0.82rem;
+      color: var(--color-text-secondary);
+    }
+
+    /* ---- CONTACT ---- */
+    .contact-section {
+      background: var(--color-hero-bg);
+      color: var(--color-hero-text);
+      margin: 0;
+      max-width: 100%;
+      padding: 5rem 2rem;
+    }
+    .contact-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+    .contact-section .section-title { color: #fff; }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    .contact-item {
+      font-size: 0.95rem;
+      line-height: 1.8;
+      color: rgba(240,240,238,0.75);
+    }
+    .contact-item strong {
+      display: block;
+      color: #fff;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .contact-item a {
+      color: #6ea8fe;
+      text-decoration: none;
+    }
+
+    /* ---- FOOTER ---- */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.8rem;
+      color: var(--color-text-secondary);
+      border-top: 1px solid var(--color-border);
+    }
+
+    /* ---- RESPONSIVE ---- */
+    @media (max-width: 768px) {
+      .hero { padding: 8rem 1.5rem 3.5rem; }
+      section { padding: 3.5rem 1.5rem; }
+      nav ul { gap: 1.2rem; }
+      nav ul a { font-size: 0.8rem; }
+      .research-grid, .members-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ---- ANIMATION ---- */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .hero-label, .hero h1, .hero p {
+      animation: fadeUp 0.7s ease-out both;
+    }
+    .hero h1 { animation-delay: 0.1s; }
+    .hero p   { animation-delay: 0.2s; }
+  </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="logo">DGIST <span>Interactive Robot Lab</span></a>
+    <ul>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#members">Members</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- Hero -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-label">DGIST Department of Robotics and Mechatronics Engineering</div>
+    <h1>Interactive Robot Lab</h1>
+    <p>
+      We develop multimodal tactile sensing skins and intelligent control systems 
+      that enable robots to physically interact with humans and unstructured environments 
+      safely and adaptively.
+    </p>
+  </div>
+</div>
+
+<!-- Research -->
+<section id="research">
+  <div class="section-title">Research Areas</div>
+  <div class="divider"></div>
+  <div class="research-grid">
+    <div class="research-card">
+      <div class="icon">🤖</div>
+      <h3>Tactile Sensing &amp; Robot Skin</h3>
+      <p>Pneumatic, magnetic, EIT-based, and ToF-based sensing modalities for large-area robotic skin covering the full body of humanoid robots.</p>
+    </div>
+    <div class="research-card">
+      <div class="icon">🎈</div>
+      <h3>Soft Robotics &amp; Inflatable Structures</h3>
+      <p>Inflatable robot skin that serves as a geometric buffer, blending proximity and tactile sensing for safe physical human-robot interaction.</p>
+    </div>
+    <div class="research-card">
+      <div class="icon">🧠</div>
+      <h3>Sim-to-Real &amp; RL-based Control</h3>
+      <p>Physics simulation in Isaac Sim and MuJoCo to train RL-based whole-body interaction policies with digital twins of sensorized robots.</p>
+    </div>
+    <div class="research-card">
+      <div class="icon">⚙️</div>
+      <h3>Actuators &amp; Mechanism Design</h3>
+      <p>Quasi-direct-drive (QDD) actuators and compliant mechanism design for safe, responsive robot arms and end-effectors.</p>
+    </div>
+    <div class="research-card">
+      <div class="icon">🖐️</div>
+      <h3>Wearable Sensors</h3>
+      <p>Flexible and stretchable sensor systems for wearable applications, leveraging hydrogel-elastomer hybrid materials and EIT reconstruction.</p>
+    </div>
+    <div class="research-card">
+      <div class="icon">🤝</div>
+      <h3>Physical Human-Robot Interaction</h3>
+      <p>Multimodal perception and control strategies for robots that coexist with and physically assist humans in daily environments.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Publications -->
+<section id="publications">
+  <div class="section-title">Selected Publications</div>
+  <div class="divider"></div>
+  <ul class="pub-list">
+    <li class="pub-item">
+      <span class="pub-venue">IROS 2026 (submitted)</span>
+      <div class="pub-title">Inflatable Whole-Body Robotic Skin with Internal Time-of-Flight (ToF) Depth Sensing and Kinematics-Based Point-Cloud Prediction</div>
+      <div class="pub-authors">K. Park et al.</div>
+    </li>
+    <li class="pub-item">
+      <span class="pub-venue">ICRA 2026</span>
+      <div class="pub-title">[Paper Title 1]</div>
+      <div class="pub-authors">[Authors]</div>
+    </li>
+    <li class="pub-item">
+      <span class="pub-venue">ICRA 2026</span>
+      <div class="pub-title">[Paper Title 2]</div>
+      <div class="pub-authors">[Authors]</div>
+    </li>
+    <li class="pub-item">
+      <span class="pub-venue">ICRA 2026</span>
+      <div class="pub-title">[Paper Title 3]</div>
+      <div class="pub-authors">[Authors]</div>
+    </li>
+    <li class="pub-item">
+      <span class="pub-venue">IROS 2025</span>
+      <div class="pub-title">MeLumiTac: Multi-modal Tactile Sensing via Luminescent Markers</div>
+      <div class="pub-authors">K. Park et al.</div>
+    </li>
+  </ul>
+  <p style="margin-top:1.5rem; font-size:0.9rem; color:var(--color-text-secondary);">
+    ※ Full publication list will be updated. Placeholder entries marked with brackets.
+  </p>
+</section>
+
+<!-- Members -->
+<section id="members">
+  <div class="section-title">Members</div>
+  <div class="divider"></div>
+  <div class="members-grid">
+    <div class="member-card">
+      <div class="member-avatar">KP</div>
+      <h4><a href="https://kspark.me" style="color:inherit;text-decoration:none;">Kyungseo Park</a></h4>
+      <div class="role">Principal Investigator</div>
+      <div class="role" style="margin-top:0.3rem;font-size:0.78rem;">Ph.D., KAIST<br>Postdoc, MPI-IS / UIUC</div>
+    </div>
+    <div class="member-card">
+      <div class="member-avatar">+</div>
+      <h4>Graduate Students</h4>
+      <div class="role">~10 members (update list here)</div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<div class="contact-section" id="contact">
+  <div class="contact-inner">
+    <div class="section-title">Contact</div>
+    <div class="divider" style="background:#6ea8fe;"></div>
+    <div class="contact-grid">
+      <div class="contact-item">
+        <strong>Address</strong>
+        DGIST, 333 Techno Jungang-daero,<br>
+        Hyeonpung-eup, Dalseong-gun,<br>
+        Daegu 42988, Republic of Korea
+      </div>
+      <div class="contact-item">
+        <strong>Email</strong>
+        <a href="mailto:kspark@dgist.ac.kr">kspark@dgist.ac.kr</a>
+      </div>
+      <div class="contact-item">
+        <strong>Links</strong>
+        <a href="https://kspark.me">PI Homepage</a><br>
+        <a href="https://scholar.google.co.kr/citations?user=GTk-bkoAAAAJ">Google Scholar</a><br>
+        <a href="https://github.com/dgist-robot">GitHub</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer>
+  &copy; 2025 Interactive Robot Lab, DGIST. All rights reserved.
+</footer>
+
+</body>
+</html>
